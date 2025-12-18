@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photo Book — HTML & CSS only</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#f59e0b; --text:#e6eef8;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#071025 0%, #081524 60%); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+    .container{max-width:1100px;margin:0 auto}
+
+    header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+    .logo{width:72px;height:72px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:22px}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:0;color:#bcd3ec}
+
+    /* Cover */
+    .cover{display:grid;grid-template-columns:1fr 360px;gap:var(--gap);align-items:center;margin:22px 0}
+    .cover .intro{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:12px}
+    .title{font-size:34px;margin:0 0 8px 0}
+    .subtitle{color:#9fb6d5;margin:0 0 12px 0}
+    .meta{display:flex;gap:12px;color:#9fb6d5;font-size:14px}
+    .cover .thumb{border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .cover img{display:block;width:100%;height:100%;object-fit:cover}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:18px}
+    figure{margin:0;border-radius:10px;overflow:hidden;background:var(--card);position:relative}
+    figure img{display:block;width:100%;height:160px;object-fit:cover;transition:transform .35s ease}
+    figure:hover img{transform:scale(1.06)}
+    figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(180deg,transparent,rgba(2,6,23,0.65));color:#fff;font-size:13px}
+
+    /* CSS-only modal using :target */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(2,6,23,0.75);opacity:0;pointer-events:none;transform:scale(.99);transition:opacity .22s ease, transform .22s ease}
+    .modal:target{opacity:1;pointer-events:auto;transform:scale(1)}
+    .modal .frame{max-width:1100px;width:100%;max-height:90vh;background:linear-gradient(180deg,#071627,#03111a);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .modal img{width:100%;height:auto;display:block;max-height:72vh;object-fit:contain;background:#000}
+    .modal .caption{padding:12px 16px;color:#cfe6ff;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:space-between}
+    .close{color:var(--accent);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+
+    footer{margin-top:28px;color:#8ea9cc;font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .cover{grid-template-columns:1fr}
+      .cover .thumb{height:220px}
+      figure img{height:140px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">PB</div>
+      <div>
+        <h1>Photo Book</h1>
+        <p class="lead">A lightweight photo-book built with HTML & CSS only — open locally.</p>
+      </div>
+    </header>
+
+    <section class="cover">
+      <div class="intro">
+        <h2 class="title">Summer Memories</h2>
+        <p class="subtitle">A small curated collection of memories and moments.</p>
+        <div class="meta">
+          <div>By: Panuwat</div>
+          <div>•</div>
+          <div>2025</div>
+        </div>
+        <p style="margin-top:18px;color:#9fb6d5">Click any photo to open it full-screen. This site uses pure HTML and CSS — no JavaScript.</p>
+      </div>
+      <div class="thumb">
+        <img src="https://picsum.photos/id/1015/800/600" alt="Cover photo">
+      </div>
+    </section>
+
+    <section class="gallery">
+      <a href="#img1"><figure><img src="https://picsum.photos/id/1015/800/600" alt="Mountain lake"><figcaption>Mountain lake — July</figcaption></figure></a>
+      <a href="#img2"><figure><img src="https://picsum.photos/id/1025/800/600" alt="Dog portrait"><figcaption>Friendly pup — Park</figcaption></figure></a>
+      <a href="#img3"><figure><img src="https://picsum.photos/id/1035/800/600" alt="Forest path"><figcaption>Forest path — Morning</figcaption></figure></a>
+      <a href="#img4"><figure><img src="https://picsum.photos/id/1045/800/600" alt="City skyline"><figcaption>City skyline — Dusk</figcaption></figure></a>
+      <a href="#img5"><figure><img src="https://picsum.photos/id/1055/800/600" alt="Desert dunes"><figcaption>Desert dunes — Adventure</figcaption></figure></a>
+      <a href="#img6"><figure><img src="https://picsum.photos/id/1065/800/600" alt="Coastal road"><figcaption>Coastal drive — Sunset</figcaption></figure></a>
+      <a href="#img7"><figure><img src="https://picsum.photos/id/1075/800/600" alt="Flower closeup"><figcaption>Flower details — Macro</figcaption></figure></a>
+      <a href="#img8"><figure><img src="https://picsum.photos/id/1085/800/600" alt="Snowy peaks"><figcaption>Snowy peaks — High</figcaption></figure></a>
+    </section>
+
+    <!-- Modal targets -->
+    <div id="img1" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1015/1400/900" alt="Mountain lake"><div class="caption">Mountain lake — July</div></div></div>
+    <div id="img2" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1025/1400/900" alt="Dog portrait"><div class="caption">Friendly pup — Park</div></div></div>
+    <div id="img3" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1035/1400/900" alt="Forest path"><div class="caption">Forest path — Morning</div></div></div>
+    <div id="img4" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1045/1400/900" alt="City skyline"><div class="caption">City skyline — Dusk</div></div></div>
+    <div id="img5" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1055/1400/900" alt="Desert dunes"><div class="caption">Desert dunes — Adventure</div></div></div>
+    <div id="img6" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1065/1400/900" alt="Coastal road"><div class="caption">Coastal drive — Sunset</div></div></div>
+    <div id="img7" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1075/1400/900" alt="Flower closeup"><div class="caption">Flower details — Macro</div></div></div>
+    <div id="img8" class="modal"><div class="frame"><a class="close" href="#">Close</a><img src="https://picsum.photos/id/1085/1400/900" alt="Snowy peaks"><div class="caption">Snowy peaks — High</div></div></div>
+
+    <footer>
+      Tip: Open this file in your browser (double-click `index.html`). To use your own photos, replace the image `src` URLs with local paths.
+    </footer>
+  </div>
+</body>
+</html>
